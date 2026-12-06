@@ -16,9 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install valgrind
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y valgrind
+        uses: jdx/mise-action@v5
+        with:
+          mise_toml: |
+            [settings]
+            experimental = true
+            [tools]
+            "conda:valgrind" = "3.25.1"
+      - run: valgrind --version
       - name: Set up Ruby 3.4
         uses: ruby/setup-ruby@v1
         with:
