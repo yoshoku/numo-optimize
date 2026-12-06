@@ -15,6 +15,8 @@ jobs:
       BUNDLE_WITH: memcheck
     steps:
       - uses: actions/checkout@v7
+      - name: Install glibc debug symbols for valgrind
+        run: sudo apt-get update && sudo apt-get install -y libc6-dbg
       - name: Install valgrind
         uses: jdx/mise-action@v5
         with:
